@@ -1,0 +1,47 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/FoundationGames/Automobility/issues/156"
+
+[[mods]]
+modId = "automobilityxaerofix"
+version = "1.0.0"
+displayName = "Automobility x Xaero Fix"
+authors = "local patch"
+description = '''
+Client-side hotfix for Automobility slope blocks crashing Xaero's World Map
+chunk scanning.
+
+Automobility's NeoForgeSlopeBakedModel#getQuads reads the FRAME_SPRITE
+ModelProperty without a null fallback (FRAME_COLOR and BORDERED_LEFT/RIGHT are
+all null-safe). Xaero's background scan calls the 3-arg BakedModel#getQuads,
+which NeoForge forwards with ModelData.EMPTY, so the sprite is null and
+NeoForgeGeometryBuilder#vertex crashes on sprite.getU0().
+
+This mod fills the missing sprite with the model's own default frame sprite,
+leaving geometry intact. Client only, no networking, no server-side change.
+'''
+
+[[mixins]]
+config = "automobilityxaerofix.mixins.json"
+
+[[dependencies.automobilityxaerofix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.automobilityxaerofix]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21,1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.automobilityxaerofix]]
+modId = "automobility"
+type = "required"
+versionRange = "[0.5,)"
+ordering = "AFTER"
+side = "BOTH"
