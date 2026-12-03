@@ -14,6 +14,10 @@ java.lang.NullPointerException: Cannot invoke "TextureAtlasSprite.getU0()" becau
   at xaeroworldmap/...MapWriter.shouldOverlay(MapWriter.java:650)
 ```
 
+> **Status:** verified in-game on 2026-12-04 against the setup listed under
+> [Compatibility](#compatibility) — the mixin applies and the world map scans slope-block
+> chunks without crashing.
+
 ## Root cause
 
 `NeoForgeSlopeBakedModel#getQuads` reads the frame sprite out of `ModelData`:
